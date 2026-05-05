@@ -1,0 +1,33 @@
+# Event photos - never push these (can be GBs)
+images/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.egg-info/
+
+# Environment secrets
+.env
+
+# Docker volumes
+pgdata/
+
+# InsightFace model cache
+*.onnx
+*.zip
+root/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

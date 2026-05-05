@@ -1,0 +1,45 @@
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+
+# Local databases
+*.db
+*.sqlite3
+
+# Logs
+*.log
+
+# Model artifacts
+*.zip
+*.onnx
+
+# Git
+.git/
+.gitignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Testing
+.pytest_cache/
+
+# Output folders
+output/
+clusters/
+uploads/
+
+# Misc
+node_modules/

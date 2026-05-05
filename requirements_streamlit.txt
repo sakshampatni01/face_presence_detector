@@ -1,0 +1,11 @@
+streamlit==1.45.0
+av==14.0.0
+
+opencv-python-headless
+numpy==1.26.4
+requests
+Pillow
+pandas
+
+insightface==0.7.3
+onnxruntime==1.17.1

@@ -1,0 +1,63 @@
+services:
+
+  nginx:
+    image: nginx:alpine
+    container_name: face-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - face-api
+      - face-ui
+
+  face-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: face-api
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./images:/app/images
+
+  face-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    container_name: face-ui
+    expose:
+      - "8501"
+    depends_on:
+      - face-api
+    volumes:
+      - ./images:/app/images
+    environment:
+      - API_URL=http://face-api:8000
+      - PUBLIC_API_URL=${PUBLIC_API_URL}
+      - DEFAULT_EVENT_ID=1
+      - IMAGES_FOLDER=/app/images
+
+  postgres:
+    image: ankane/pgvector
+    container_name: face-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: face_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d face_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
